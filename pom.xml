@@ -60,6 +60,9 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>com.groupeight.aegis/com.groupeight.aegis.Aegis</mainClass>
+                            <options>
+                                <option>--enable-native-access=javafx.graphics</option>
+                            </options>
                             <launcher>aegis</launcher>
                             <jlinkZipName>aegis</jlinkZipName>
                             <jlinkImageName>aegis</jlinkImageName>
