@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.groupeight</groupId>
-    <artifactId>AegisFX</artifactId>
+    <artifactId>Aegis</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>AegisFX</name>
+    <name>Aegis</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -59,10 +59,10 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.groupeight.aegisfx/com.groupeight.aegisfx.AegisFX</mainClass>
-                            <launcher>aegisfx</launcher>
-                            <jlinkZipName>aegisfx</jlinkZipName>
-                            <jlinkImageName>aegisfx</jlinkImageName>
+                            <mainClass>com.groupeight.aegis/com.groupeight.aegis.Aegis</mainClass>
+                            <launcher>aegis</launcher>
+                            <jlinkZipName>aegis</jlinkZipName>
+                            <jlinkImageName>aegis</jlinkImageName>
                             <noManPages>true</noManPages>
                             <stripDebug>true</stripDebug>
                             <noHeaderFiles>true</noHeaderFiles>

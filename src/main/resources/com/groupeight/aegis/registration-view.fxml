@@ -12,7 +12,7 @@
 
 <VBox prefWidth="640" prefHeight="615" styleClass="auth-screen, registration-screen"
       stylesheets="@auth.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.groupeight.aegisfx.AuthController">
+      fx:controller="com.groupeight.aegis.AuthController">
     <HBox alignment="CENTER_LEFT" spacing="28" minHeight="88" styleClass="registration-header">
         <padding>
             <Insets left="52" right="36"/>

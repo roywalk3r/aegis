@@ -6,8 +6,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
@@ -16,17 +14,17 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<HBox prefHeight="488" prefWidth="720" styleClass="auth-screen" stylesheets="@auth.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.groupeight.aegisfx.AuthController">
+<HBox prefHeight="488" prefWidth="720" styleClass="auth-screen" stylesheets="@auth.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.groupeight.aegis.AuthController">
     <VBox alignment="TOP_CENTER" minWidth="255" prefWidth="312" spacing="8" styleClass="brand-panel">
         <padding>
             <Insets top="62" />
         </padding>
-        <ImageView accessibleText="G8" fitHeight="333.0" fitWidth="179.0" preserveRatio="true">
-            <image>
-                <Image url="@g8-logo.png" />
-            </image>
-        </ImageView>
-        <Label prefHeight="64.0" prefWidth="264.0" styleClass="brand-name" text="Welcome Back!" />
+        <StackPane accessibleRole="IMAGE_VIEW" accessibleText="Aegis shield logo" minHeight="190" prefHeight="190" maxHeight="190" minWidth="160" prefWidth="160" maxWidth="160">
+            <SVGPath content="M 80 4 L 146 28 V 86 C 146 132 115 163 80 180 C 45 163 14 132 14 86 V 28 Z M 80 18 L 28 37 V 86 C 28 122 51 148 80 164 C 109 148 132 122 132 86 V 37 Z" styleClass="aegis-shield" />
+            <SVGPath content="M 42 124 L 72 50 H 88 L 118 124 H 101 L 94 106 H 66 L 59 124 Z M 72 91 H 88 L 80 69 Z" styleClass="aegis-monogram" translateY="-1" />
+        </StackPane>
+        <Label styleClass="brand-name" text="Aegis" />
+        <Label prefHeight="64.0" prefWidth="264.0" styleClass="brand-greeting" text="Welcome back" />
     </VBox>
 
     <StackPane styleClass="form-panel" HBox.hgrow="ALWAYS">

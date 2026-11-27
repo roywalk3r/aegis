@@ -1,4 +1,4 @@
-package com.groupeight.aegisfx;
+package com.groupeight.aegis;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

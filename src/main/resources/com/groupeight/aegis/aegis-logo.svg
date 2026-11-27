@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 184" role="img" aria-labelledby="title">
+  <title id="title">Aegis shield logo</title>
+  <g fill="#364482" fill-rule="evenodd">
+    <path d="M 80 4 L 146 28 V 86 C 146 132 115 163 80 180 C 45 163 14 132 14 86 V 28 Z M 80 18 L 28 37 V 86 C 28 122 51 148 80 164 C 109 148 132 122 132 86 V 37 Z"/>
+    <path d="M 42 124 L 72 50 H 88 L 118 124 H 101 L 94 106 H 66 L 59 124 Z M 72 91 H 88 L 80 69 Z"/>
+  </g>
+</svg>

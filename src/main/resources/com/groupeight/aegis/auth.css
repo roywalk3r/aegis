@@ -167,3 +167,14 @@
 .login-cancel:focused {
     -fx-border-color: -fx-focus-color;
 }
+
+.aegis-shield, .aegis-monogram {
+    -fx-fill: -auth-on-accent;
+    -fx-fill-rule: even-odd;
+}
+
+.brand-greeting {
+    -fx-font-size: 18px;
+    -fx-text-fill: -auth-on-accent;
+    -fx-alignment: center;
+}

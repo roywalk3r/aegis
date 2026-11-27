@@ -1,9 +1,9 @@
-package com.groupeight.aegisfx;
+package com.groupeight.aegis;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-public class AegisFX extends Application {
+public class Aegis extends Application {
 
     public static void main(String[] args) {
         launch(args);
