@@ -13,7 +13,7 @@
 
 <HBox prefWidth="800" prefHeight="615" styleClass="auth-screen, registration-screen"
       stylesheets="@auth.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.groupeight.aegis.AuthController">
+      fx:controller="com.groupeight.aegis.AegisController">
     <VBox alignment="TOP_CENTER" minWidth="255" prefWidth="312" spacing="8" styleClass="brand-panel">
         <padding>
             <Insets top="62"/>
@@ -56,7 +56,7 @@
                 <VBox.margin>
                     <Insets top="24"/>
                 </VBox.margin>
-                <Button text="Register" maxWidth="Infinity" styleClass="auth-button"/>
+                <Button text="Register" onAction="#register" defaultButton="true" maxWidth="Infinity" styleClass="auth-button"/>
                 <Button text="Close" maxWidth="Infinity" styleClass="auth-button" onAction="#closeWindow"/>
                 <Hyperlink text="Already have an account? Log in" onAction="#showLogin" maxWidth="Infinity"/>
             </VBox>
