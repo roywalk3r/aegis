@@ -15,7 +15,7 @@ public class Aegis extends Application {
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-        var loader = new FXMLLoader(Aegis.class.getResource("auth-view.fxml"));
+        var loader = new FXMLLoader(Aegis.class.getResource("/com/groupeight/aegis/auth-view.fxml"));
         primaryStage.setScene(new Scene(loader.load()));
         primaryStage.setTitle("Aegis Login");
         primaryStage.setResizable(false);

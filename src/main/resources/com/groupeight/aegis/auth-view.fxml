@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<HBox prefHeight="615" prefWidth="800" styleClass="auth-screen" stylesheets="@auth.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.groupeight.aegis.AegisController">
+<HBox prefHeight="615" prefWidth="800" styleClass="auth-screen" stylesheets="@auth.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.groupeight.aegis.controller.AegisController">
     <VBox alignment="TOP_CENTER" minWidth="255" prefWidth="312" spacing="8" styleClass="brand-panel">
         <padding>
             <Insets top="62" />
