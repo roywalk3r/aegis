@@ -4,7 +4,9 @@ import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.sql.SQLException;
+import java.time.Instant;
 import java.util.Base64;
+import java.util.Optional;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
@@ -12,12 +14,13 @@ public class User {
     private static final String HASH_SCHEME = "pbkdf2-sha256";
     private static final int HASH_ITERATIONS = 600_000;
 
+    public record Account(String username, String firstName, String lastName, Instant createdAt) {}
+
     public static boolean registerUser(String username, String firstName, String lastName, String password)
     throws SQLException, GeneralSecurityException {
         String sql = """
-                INSERT INTO public.users (username, first_name, last_name, password_hash, updated_at)
-                VALUES (?, ?, ?, ?, now())
-                ON CONFLICT (username) DO NOTHING
+                INSERT INTO users (username, first_name, last_name, password_hash, updated_at)
+                VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
                 """;
         String passwordHash = hashPassword(password);
 
@@ -28,24 +31,40 @@ public class User {
             statement.setString(3, lastName);
             statement.setString(4, passwordHash);
             return statement.executeUpdate() == 1;
+        } catch (SQLException failure) {
+            if (failure.getErrorCode() == 1062 || "23505".equals(failure.getSQLState())) {
+                return false;
+            }
+            throw failure;
         }
     }
 
     public static boolean authenticate(String username, String password)
             throws SQLException, GeneralSecurityException {
+        return signIn(username, password).isPresent();
+    }
+
+    public static Optional<Account> signIn(String username, String password)
+            throws SQLException, GeneralSecurityException {
         String sql = """
-                SELECT password_hash FROM public.users
+                SELECT username, first_name, last_name, created_at, password_hash FROM users
                 WHERE username = ? AND deleted_at IS NULL
                 """;
         String storedHash;
+        Account account;
         try (var connection = Database.connect();
              var statement = connection.prepareStatement(sql)) {
             statement.setString(1, username);
             try (var result = statement.executeQuery()) {
-                storedHash = result.next() ? result.getString("password_hash") : null;
+                if (!result.next()) {
+                    return Optional.empty();
+                }
+                storedHash = result.getString("password_hash");
+                account = new Account(result.getString("username"), result.getString("first_name"),
+                        result.getString("last_name"), result.getTimestamp("created_at").toInstant());
             }
         }
-        return storedHash != null && passwordMatches(password, storedHash);
+        return passwordMatches(password, storedHash) ? Optional.of(account) : Optional.empty();
     }
 
     private static String hashPassword(String password) throws GeneralSecurityException {

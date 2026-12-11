@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane prefWidth="900" prefHeight="580" stylesheets="@auth.css" styleClass="aegis-screen,dashboard"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.groupeight.aegis.controller.DashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="dashboard-bar">
+            <SVGPath content="M 12 2 L 21 5 V 11 C 21 16 18 20 12 23 C 6 20 3 16 3 11 V 5 Z M 8 12 L 11 15 L 16 9"
+                     styleClass="dashboard-shield"/>
+            <Label text="Aegis" styleClass="wordmark"/>
+            <StackPane HBox.hgrow="ALWAYS"/>
+            <Button text="Sign out" onAction="#signOut" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="dashboard-scroll">
+            <VBox spacing="28" fillWidth="true" styleClass="dashboard-content">
+                <VBox spacing="8" styleClass="dashboard-intro">
+                    <Label text="Overview" styleClass="page-title"/>
+                    <Label fx:id="greeting" wrapText="true" styleClass="greeting"/>
+                </VBox>
+                <VBox spacing="16">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label text="Your account" styleClass="section-title"/>
+                        <StackPane HBox.hgrow="ALWAYS"/>
+                        <Label text="Signed in" styleClass="status-pill"/>
+                    </HBox>
+                    <VBox styleClass="account-panel">
+                        <VBox spacing="5" styleClass="account-row">
+                            <Label text="Full name" styleClass="muted"/>
+                            <Label fx:id="fullName" wrapText="true" styleClass="account-value"/>
+                        </VBox>
+                        <VBox spacing="5" styleClass="account-row,divided">
+                            <Label text="Username" styleClass="muted"/>
+                            <Label fx:id="username" wrapText="true" styleClass="account-value"/>
+                        </VBox>
+                        <VBox spacing="5" styleClass="account-row,divided">
+                            <Label text="Member since" styleClass="muted"/>
+                            <Label fx:id="memberSince" wrapText="true" styleClass="account-value"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

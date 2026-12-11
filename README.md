@@ -11,7 +11,7 @@ Aegis is a JavaFX login and signup interface developed by Group Eight as a group
 - Login screen with username and password fields, Login and Cancel buttons, and a Create an account link.
 - Signup form with first name, last name, username, password, and password confirmation fields.
 - Registration screen replaces the login screen when Create an account is clicked, with a Log in link to return.
-- PostgreSQL-backed registration and login, with matching-password checks for signup and salted password hashes.
+- MySQL or PostgreSQL registration and login, with matching-password checks for signup and salted password hashes.
 - Press Enter to submit either form.
 - Shared styling and Aegis branding.
 
@@ -44,7 +44,17 @@ Use JDK 21 for both the IntelliJ project SDK and Maven runner to match the proje
 
 ### Database setup
 
-Run [database/users.sql](database/users.sql) in the PostgreSQL database you want Aegis to use. Set `DATABASE_URL` to that database's full JDBC URL in your run configuration or in a local `.env` file at the project root. A run configuration's environment variable takes precedence over `.env`.
+For local MySQL, create a `.env` file at the project root with these settings. Use distinct random passwords and use the app password in both `AEGIS_MYSQL_PASSWORD` and the JDBC URL. URL-encode reserved characters in the URL.
+
+```dotenv
+AEGIS_MYSQL_PASSWORD=replace_with_app_password
+AEGIS_MYSQL_ROOT_PASSWORD=replace_with_root_password
+DATABASE_URL="jdbc:mysql://127.0.0.1:3308/aegis?user=aegis_app&password=replace_with_app_password&sslMode=REQUIRED"
+```
+
+From the project root, run `docker compose up -d mysql`. The container creates the `aegis` database and applies [database/users.mysql.sql](database/users.mysql.sql) when its data volume is first initialized.
+
+For PostgreSQL, apply [database/users.sql](database/users.sql) and set `DATABASE_URL` to the PostgreSQL JDBC URL. An environment variable set in the IDE run configuration takes precedence over the value in `.env`.
 
 ### Troubleshooting
 

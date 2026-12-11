@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox alignment="CENTER" prefWidth="285" minWidth="285" spacing="12" styleClass="brand-panel"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <StackPane minHeight="135" maxHeight="135" accessibleRole="IMAGE_VIEW" accessibleText="Aegis shield">
+        <SVGPath content="M 80 4 L 146 28 V 86 C 146 132 115 163 80 180 C 45 163 14 132 14 86 V 28 Z M 80 18 L 28 37 V 86 C 28 122 51 148 80 164 C 109 148 132 122 132 86 V 37 Z"
+                 scaleX="0.72" scaleY="0.72" styleClass="aegis-shield"/>
+        <SVGPath content="M 42 124 L 72 50 H 88 L 118 124 H 101 L 94 106 H 66 L 59 124 Z M 72 91 H 88 L 80 69 Z"
+                 scaleX="0.72" scaleY="0.72" translateY="-3" styleClass="aegis-shield"/>
+    </StackPane>
+    <Label text="Aegis" styleClass="brand-name"/>
+</VBox>

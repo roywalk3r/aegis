@@ -8,7 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.PasswordField;
+import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import java.io.IOException;
@@ -18,12 +18,12 @@ import java.util.function.Consumer;
 
 public class AegisController {
     @FXML private TextField loginUsername;
-    @FXML private PasswordField loginPassword;
+    @FXML private RevealablePasswordField loginPassword;
     @FXML private TextField firstName;
     @FXML private TextField lastName;
     @FXML private TextField username;
-    @FXML private PasswordField password;
-    @FXML private PasswordField confirmPassword;
+    @FXML private RevealablePasswordField password;
+    @FXML private RevealablePasswordField confirmPassword;
 
     @FXML
     private void login(ActionEvent event) {
@@ -34,11 +34,19 @@ public class AegisController {
         }
         String name = loginUsername.getText().strip();
         String enteredPassword = loginPassword.getText();
-        runAuthTask(event, "Login failed", () -> User.authenticate(name, enteredPassword), authenticated -> {
+        runAuthTask(event, "Signing in…", "Login failed", () -> User.signIn(name, enteredPassword), account -> {
             loginPassword.clear();
-            if (authenticated) {
-                showDialog(event, Alert.AlertType.INFORMATION,
-                        "Login successful", "Welcome back, " + name + "!");
+            if (account.isPresent()) {
+                try {
+                    var loader = view("dashboard-view.fxml");
+                    var dashboard = new Scene(loader.load());
+                    loader.<DashboardController>getController().setAccount(account.get());
+                    showScene(stage(event), dashboard, "Aegis Dashboard", true);
+                } catch (IOException e) {
+                    System.err.println("Could not load the dashboard: " + e.getClass().getSimpleName());
+                    showDialog(event, Alert.AlertType.ERROR, "Dashboard unavailable",
+                            "Could not open the dashboard. Try signing in again.");
+                }
             } else {
                 showDialog(event, Alert.AlertType.WARNING,
                         "Login failed", "Incorrect username or password.");
@@ -65,7 +73,8 @@ public class AegisController {
         String last = lastName.getText().strip();
         String enteredPassword = password.getText();
 
-        runAuthTask(event, "Registration failed", () -> User.registerUser(name, first, last, enteredPassword),
+        runAuthTask(event, "Creating account…", "Registration failed",
+                () -> User.registerUser(name, first, last, enteredPassword),
                 created -> {
                     if (created) {
                         password.clear();
@@ -79,25 +88,29 @@ public class AegisController {
                 });
     }
 
-    private void runAuthTask(ActionEvent event, String failureTitle, Callable<Boolean> action,
-                             Consumer<Boolean> onResult) {
-        var button = (Node) event.getSource();
+    private <T> void runAuthTask(ActionEvent event, String pending, String failureTitle,
+                                 Callable<T> action, Consumer<T> onResult) {
+        var button = (Button) event.getSource();
         var scene = button.getScene();
+        String buttonText = button.getText();
         button.setDisable(true);
+        button.setText(pending);
 
-        var task = new Task<Boolean>() {
+        var task = new Task<T>() {
             @Override
-            protected Boolean call() throws Exception {
+            protected T call() throws Exception {
                 return action.call();
             }
         };
         task.setOnSucceeded(e -> {
+            button.setText(buttonText);
             button.setDisable(false);
             if (scene.getWindow() != null && scene.getWindow().isShowing()) {
                 onResult.accept(task.getValue());
             }
         });
         task.setOnFailed(e -> {
+            button.setText(buttonText);
             button.setDisable(false);
             Throwable failure = task.getException();
             String sqlState = failure instanceof SQLException sql ? sql.getSQLState() : null;
@@ -105,8 +118,8 @@ public class AegisController {
                     + (sqlState == null ? "" : ", SQLSTATE " + sqlState) + ")");
             if (scene.getWindow() != null && scene.getWindow().isShowing()) {
                 String message = "Could not complete the request. Check your database connection and try again.";
-                if ("42P01".equals(sqlState)) {
-                    message = "The users table is missing. Check DATABASE_URL and run database/users.sql on that database.";
+                if ("42P01".equals(sqlState) || "42S02".equals(sqlState)) {
+                    message = "The users table is missing. Check DATABASE_URL and see Database setup in the README.";
                 } else if (failure instanceof IllegalStateException) {
                     message = "Check that DATABASE_URL is set for Aegis.";
                 }
@@ -127,21 +140,30 @@ public class AegisController {
 
     @FXML
     private void showLogin(ActionEvent event) throws IOException {
-        var stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        var loader = new FXMLLoader(getClass().getResource("/com/groupeight/aegis/auth-view.fxml"));
-        var scene = new Scene(loader.load());
-        stage.setTitle("Aegis Login");
-        stage.setScene(scene);
-        stage.sizeToScene();
-        stage.centerOnScreen();
+        showScene(stage(event), new Scene(view("auth-view.fxml").load()), "Aegis Login", false);
     }
 
     @FXML
     private void showRegistration(ActionEvent event) throws IOException {
-        var stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        var loader = new FXMLLoader(getClass().getResource("/com/groupeight/aegis/registration-view.fxml"));
-        var scene = new Scene(loader.load());
-        stage.setTitle("User Registration");
+        showScene(stage(event), new Scene(view("registration-view.fxml").load()), "Aegis Registration", false);
+    }
+
+    static FXMLLoader view(String filename) {
+        return new FXMLLoader(AegisController.class.getResource("/com/groupeight/aegis/" + filename));
+    }
+
+    static Stage stage(ActionEvent event) {
+        return (Stage) ((Node) event.getSource()).getScene().getWindow();
+    }
+
+    static void showScene(Stage stage, Scene scene, String title, boolean resizable) {
+        stage.setMinWidth(resizable ? 590 : 0);
+        stage.setMinHeight(resizable ? 450 : 0);
+        if (!resizable) {
+            stage.setMaximized(false);
+        }
+        stage.setResizable(resizable);
+        stage.setTitle(title);
         stage.setScene(scene);
         stage.sizeToScene();
         stage.centerOnScreen();
