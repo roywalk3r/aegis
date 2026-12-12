@@ -11,6 +11,7 @@ import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
 public class User {
+    public static final int MIN_PASSWORD_LENGTH = 15;
     private static final String HASH_SCHEME = "pbkdf2-sha256";
     private static final int HASH_ITERATIONS = 600_000;
 
@@ -18,6 +19,10 @@ public class User {
 
     public static boolean registerUser(String username, String firstName, String lastName, String password)
     throws SQLException, GeneralSecurityException {
+        if (password == null || password.isBlank() || !hasMinimumPasswordLength(password)) {
+            throw new IllegalArgumentException("Choose a password with at least " + MIN_PASSWORD_LENGTH
+                    + " characters that is not all whitespace.");
+        }
         String sql = """
                 INSERT INTO users (username, first_name, last_name, password_hash, updated_at)
                 VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
@@ -37,6 +42,10 @@ public class User {
             }
             throw failure;
         }
+    }
+
+    public static boolean hasMinimumPasswordLength(String password) {
+        return password.codePointCount(0, password.length()) >= MIN_PASSWORD_LENGTH;
     }
 
     public static boolean authenticate(String username, String password)
